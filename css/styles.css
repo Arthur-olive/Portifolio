@@ -1,0 +1,244 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #4f46e5;
+    --secundary: #7c3aed;
+    --midnightPurpleBack: #2e1a47;
+    --darkest: #0a0f1c;
+    --bright: #e2e8f0;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    /* background-color: var(--midnightPurpleBack); */
+    background: radial-gradient(
+        circle at 0% 0%,
+        rgba(111, 0, 0, 1) 0%,
+        rgba(32, 1, 34, 1) 100%,
+        transparent 100%
+    );
+    background-attachment: fixed;
+    color: var(--bright);
+}
+
+.nav-bar {
+    position: fixed;
+    top: 0;
+    background: var(--glass);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.menu-nav-bar {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 5rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--bright);
+    font-size: 1.1rem;
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.menu-link::after {
+    content: "";
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primary), var(--secundary));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after {
+    width: 100%;
+}
+
+.header {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--bright);
+    font-weight: bold;
+    margin: 20px;
+}
+
+.header-p {
+    font-size: 1.5rem;
+    color: var(--bright);
+}
+
+.projects {
+    padding: 6rem 2rem;
+}
+
+.projects-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.projects-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projects-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--glass);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.projects-card:hover {
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+    transform: translateY(-10px) scale(1.05);
+}
+
+.projects-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.projects-info {
+    margin-bottom: 5px;
+}
+
+.projects-p {
+    color: rgba(226, 232, 240, 0.8);
+    line-height: 1.25rem;
+}
+
+.projects-text-box {
+    padding: 1.5rem;
+}
+
+.about {
+    padding: 6rem 2rem;
+}
+
+.about-title {
+    font-size: 2.5rem;
+    color: var(--bright);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.about-box {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--glass);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.about-p {
+    font-size: 1.15rem;
+}
+
+.contacts {
+    padding: 6rem 2rem;
+}
+
+.contacts-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.contacts-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border: 1px solid var(--glass);
+    border-radius: 16px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-camp-contact {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--bright);
+    border: 1px solid var(--glass);
+    outline: none;
+    resize: none;
+}
+
+.form-camp-contact:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+}
+
+.btn-form {
+    color: var(--bright);
+    background: linear-gradient(45deg, var(--primary), var(--secundary));
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5s ease;
+}
+
+.btn-form:hover {
+    transform: translateY(-4px);
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+}
+
+/* .balls {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background: radial-gradient(
+        circle at 10% 35%,
+        rgba(111, 0, 0, 1) 0%,
+        rgba(32, 1, 34, 1) 100%,
+        transparent 20%
+    );
+} */
