@@ -20,6 +20,24 @@ html {
     --glass: rgba(255, 255, 255, 0.1);
 }
 
+@media (max-width: 600px) {
+    .nav-bar {
+        display: none;
+    }
+}
+
+@media (max-width: 992px) {
+    .projects-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-box {
+        grid-template-columns: 1fr;
+    }
+}
+
 body {
     background: radial-gradient(
         circle at -5% 100%,
@@ -276,22 +294,4 @@ h1 {
 .btn-form:hover {
     transform: translateY(-4px);
     box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
-}
-
-@media (max-width: 600px) {
-    .nav-bar {
-        display: none;
-    }
-}
-
-@media (max-width: 992px) {
-    .projects-box {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .projects-box {
-        grid-template-columns: 1fr;
-    }
 }
